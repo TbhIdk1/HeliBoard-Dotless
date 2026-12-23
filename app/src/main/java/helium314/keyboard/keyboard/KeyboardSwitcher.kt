@@ -7,7 +7,6 @@ package helium314.keyboard.keyboard
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.inputmethodservice.InputMethodService
 import android.os.Build
@@ -439,16 +438,8 @@ class KeyboardSwitcher private constructor() {
 
     fun setBackgroundGatheringIndicator(enabled: Boolean, hasData: Boolean, saving: Boolean) {
         val backgroundGatheringIndicator = inputView?.mainKeyboardFrame?.backgroundGatheringIndicator ?: return
-        backgroundGatheringIndicator.isVisible = enabled
-        if (!enabled) return
-        backgroundGatheringIndicator.setImageResource(if (hasData) R.drawable.btn_keyboard_key_action_normal_lxx_base else R.drawable.ring)
-        setBackgroundGatheringIndicatorPosition()
-        if (!saving) return
-        backgroundGatheringIndicator.imageTintList = ColorStateList.valueOf(-0xff6000)
-        backgroundGatheringIndicator.postDelayed(
-            { backgroundGatheringIndicator.imageTintList = ColorStateList.valueOf(-0x600000) },
-            1500
-        )
+        backgroundGatheringIndicator.isVisible = false
+        return
     }
 
     private fun setBackgroundGatheringIndicatorPosition() {
